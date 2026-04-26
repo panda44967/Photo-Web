@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dakota Kelley Style Portfolio</title>
+    <style>
+        /* --- CSS Reset (歸零設定) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #333;
+            background-color: #fff;
+            line-height: 1.6;
+        }
+
+        /* --- Header 區域 --- */
+        header {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .site-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #000;
+            font-size: 1rem;
+            font-weight: 300;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #888;
+        }
+
+        /* --- 上傳按鈕區域 --- */
+        .upload-container {
+            text-align: center;
+            margin-bottom: 40px; /* 增加一點與下方的距離 */
+        }
+
+        .btn-upload {
+            background-color: #000;
+            color: #fff;
+            padding: 12px 30px;
+            border: 1px solid #000;
+            font-size: 0.9rem;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .btn-upload:hover {
+            background-color: #fff;
+            color: #000;
+        }
+
+        /* --- Main 作品集區域 --- */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            /* RWD 設定：最小寬度 300px，自動填滿 */
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            background-color: #eee;
+            aspect-ratio: 1 / 1; /* 保持正方形比例 (新語法) */
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 確保圖片填滿且不變形 */
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- Footer 區域 --- */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 0.8rem;
+            color: #666;
+            border-top: 1px solid #eee;
+            margin-top: 60px;
+        }
+
+        /* --- 燈箱 (Lightbox) 效果 --- */
+        #lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.98); /* 背景稍微白一點 */
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        #lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        #lightbox-close {
+            margin-top: 25px;
+            padding: 10px 25px;
+            background: transparent;
+            color: #000;
+            border: 1px solid #000;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        #lightbox-close:hover {
+            background: #000;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="site-title">DAKOTA KELLEY</div>
+        <nav>
+            <ul>
+                <li><a href="#">Portfolio</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="upload-container">
+            <input type="file" id="fileInput" accept="image/*" style="display: none;" onchange="handleFileSelect(event)">
+            <button class="btn-upload" onclick="document.getElementById('fileInput').click()">
+                + Upload Your Photo
+            </button>
+        </div>
+
+        <div class="gallery-grid" id="myGallery">
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/id/1015/600/600" alt="Landscape">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/id/1016/600/600" alt="Canyon">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/id/1018/600/600" alt="Nature">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/id/1019/600/600" alt="Technology">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/id/1020/600/600" alt="Bear">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/id/1021/600/600" alt="Forest">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/id/1022/600/600" alt="City">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/id/1023/600/600" alt="Bike">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/id/1024/600/600" alt="Bird">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/id/1025/600/600" alt="Dog">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/id/1026/600/600" alt="Snow">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/id/1027/600/600" alt="Girl">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/id/1028/600/600" alt="Forest path">
+            </div>
+            <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/id/1029/600/600" alt="City view">
+            </div>
+             <div class="gallery-item" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/id/1031/600/600" alt="Space">
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 by Dakota Kelley. Created for Web Design Final.</p>
+    </footer>
+
+    <div id="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Enlarged Photo">
+        <button id="lightbox-close">Close View</button>
+    </div>
+
+    <script>
+        // --- 1. 上傳功能邏輯 ---
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    const newImgSrc = e.target.result;
+
+                    // 創建新的 gallery-item
+                    const newDiv = document.createElement('div');
+                    newDiv.className = 'gallery-item';
+                    newDiv.setAttribute('onclick', 'openLightbox(this)');
+                    
+                    // 把圖片放進 div
+                    newDiv.innerHTML = `<img src="${newImgSrc}" alt="User Uploaded">`;
+
+                    // 把新照片加到最前面
+                    document.getElementById('myGallery').prepend(newDiv);
+                };
+
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // --- 2. 燈箱功能邏輯 ---
+        var lightbox = document.getElementById('lightbox');
+        var lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(element) {
+            var imgTag = element.querySelector('img');
+            var imgSrc = imgTag.src;
+            lightboxImg.src = imgSrc;
+            lightbox.style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            lightbox.style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
